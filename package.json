@@ -1,0 +1,71 @@
+{
+  "name": "@mbrilla/envguard",
+  "version": "1.0.0",
+  "description": "AST-based environment variable & secret auditor for TypeScript/JavaScript projects (CLI + GitHub Action)",
+  "type": "module",
+  "main": "./dist/core/index.js",
+  "types": "./dist/core/index.d.ts",
+  "bin": {
+    "envguard": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    }
+  },
+  "files": [
+    "dist/cli.js",
+    "dist/core",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/cli/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "audit:example": "tsx src/cli/index.ts examples/sample-nextjs-app --env-example examples/sample-nextjs-app/.env.example --schema examples/sample-nextjs-app/src/env.ts"
+  },
+  "keywords": [
+    "ast",
+    "env",
+    "environment-variables",
+    "security",
+    "secrets",
+    "ts-morph",
+    "zod",
+    "github-action",
+    "cli",
+    "static-analysis",
+    "nextjs"
+  ],
+  "license": "MIT",
+  "author": "MBrilla <mjblebrilla@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MBrilla/envguard.git"
+  },
+  "homepage": "https://github.com/MBrilla/envguard#readme",
+  "bugs": {
+    "url": "https://github.com/MBrilla/envguard/issues"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "fast-glob": "^3.3.2",
+    "picocolors": "^1.1.1",
+    "ts-morph": "^24.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.6"
+  }
+}

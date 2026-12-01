@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  audit-example:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run envguard GitHub Action on sample Next.js app (non-failing demo)
+        uses: ./
+        with:
+          working-directory: examples/sample-nextjs-app
+          env-example: .env.example
+          schema: src/env.ts
+          sarif-output: envguard.sarif
+          fail-on-error: 'false'

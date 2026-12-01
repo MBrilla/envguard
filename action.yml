@@ -1,0 +1,62 @@
+name: 'envguard — AST Environment & Secret Auditor'
+description: 'Parses TypeScript/JavaScript ASTs to audit environment variable references against .env.example, Zod schemas, and secret exposure rules.'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  working-directory:
+    description: 'Directory to scan (relative to repository root)'
+    required: false
+    default: '.'
+  env-example:
+    description: 'Path to .env.example template file'
+    required: false
+  env-file:
+    description: 'Optional path to a concrete .env file to validate against'
+    required: false
+  schema:
+    description: 'Optional path to a TypeScript/JavaScript file containing a Zod env schema'
+    required: false
+  include:
+    description: 'Comma- or newline-separated glob patterns of source files to include'
+    required: false
+  exclude:
+    description: 'Comma- or newline-separated glob patterns to exclude'
+    required: false
+  ignore:
+    description: 'Comma- or newline-separated environment variable names to ignore'
+    required: false
+  fail-on-unused:
+    description: 'Fail CI if variables in .env.example or Zod schema are unused in code'
+    required: false
+    default: 'false'
+  strict:
+    description: 'Treat all warnings (dynamic access, unused vars, duplicates) as errors'
+    required: false
+    default: 'false'
+  fail-on-error:
+    description: 'Fail the workflow step when audit errors are found'
+    required: false
+    default: 'true'
+  sarif-output:
+    description: 'Optional file path to write a SARIF 2.1.0 report for GitHub Code Scanning'
+    required: false
+
+outputs:
+  passed:
+    description: 'Whether the audit passed with zero errors (true/false)'
+  error-count:
+    description: 'Total number of audit errors found'
+  warning-count:
+    description: 'Total number of audit warnings found'
+  files-scanned:
+    description: 'Number of source files parsed'
+  unique-vars:
+    description: 'Number of unique environment variables referenced in code'
+  sarif-path:
+    description: 'Path to the generated SARIF file (if sarif-output was set)'
+
+runs:
+  using: 'node20'
+  main: 'dist/action/index.cjs'
