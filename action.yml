@@ -1,5 +1,5 @@
 name: 'envguard — AST Environment & Secret Auditor'
-description: 'Parses TypeScript/JavaScript ASTs to audit environment variable references against .env.example, Zod schemas, and secret exposure rules.'
+description: 'Parses Ts/Js ASTs to audit environment variable references against .env.example, Zod schemas, and secret exposure rules.'
 branding:
   icon: 'shield'
   color: 'blue'
